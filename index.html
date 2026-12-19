@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sean Date</title>
+<meta name="description" content="The dating app with exactly one man on it.">
+<meta property="og:title" content="Sean Date">
+<meta property="og:description" content="The dating app with exactly one man on it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://seankculleton.github.io/seandate/og.png">
+<meta property="og:url" content="https://seankculleton.github.io/seandate/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14342B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="welcome" class="screen dark">
+    <div class="center">
+      <div class="logo big"><span class="mark">S</span><span class="word">sean date</span></div>
+      <p class="tagline">The dating app with exactly one man on it.</p>
+    </div>
+    <div class="bottom">
+      <button class="btn primary" data-go="name">Create account</button>
+      <p class="fine">Thousands of profiles. One Sean.</p>
+    </div>
+  </section>
+
+  <section id="name" class="screen" hidden>
+    <div class="step">1 of 3</div>
+    <h1>What's your first name?</h1>
+    <p class="sub">So Sean knows who he matched with.</p>
+    <input id="name-input" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words" placeholder="First name" aria-label="First name">
+    <div class="bottom"><button class="btn primary" id="name-next" disabled>Continue</button></div>
+  </section>
+
+  <section id="looking" class="screen" hidden>
+    <div class="step">2 of 3</div>
+    <h1>Who are you looking for?</h1>
+    <p class="sub">Pick one. Take your time.</p>
+    <div class="choices">
+      <button class="choice" data-go="gate">Sean</button>
+      <button class="choice" data-go="gate">A man named Sean</button>
+      <button class="choice" data-go="gate">Sean, specifically</button>
+      <button class="choice" data-go="gate">Open to anything (Sean)</button>
+    </div>
+  </section>
+
+  <section id="gate" class="screen" hidden>
+    <div class="step">3 of 3</div>
+    <h1>One last thing.</h1>
+    <p class="sub">Sean Date is for women only. This is on the honor system.</p>
+    <div class="choices">
+      <button class="choice" id="gate-yes">I'm a woman</button>
+      <button class="choice" data-go="deadend">I'm a man</button>
+    </div>
+  </section>
+
+  <section id="deadend" class="screen dark" hidden>
+    <div class="center">
+      <h1>There is nothing for you here.</h1>
+      <p class="tagline">Sean wishes you well.</p>
+    </div>
+    <div class="bottom"><button class="btn ghost" data-go="gate">Go back</button></div>
+  </section>
+
+  <section id="deck" class="screen deck" hidden>
+    <header class="bar">
+      <div class="logo"><span class="mark">S</span><span class="word">sean date</span></div>
+      <div class="bar-right">
+        <span class="near">People near you: <b>1</b></span>
+        <button class="icon-btn" id="open-filters" aria-label="Filters">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="stage" id="stage"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="actions">
+      <button class="round no" id="btn-left" aria-label="Pass">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="round yes" id="btn-right" aria-label="Like">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.600 12 20 12 20z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="match" class="screen dark" hidden>
+    <div class="center">
+      <p class="eyebrow">Against all odds</p>
+      <h1 class="match-title">It's a match!</h1>
+      <p class="tagline" id="match-line"></p>
+      <div class="match-photo" id="match-photo"></div>
+      <p class="label">Your opening line, written for you</p>
+      <div class="opener" id="opener"></div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="bottom">
+      <a class="btn primary" id="message-sean" target="_blank" rel="noopener">Message Sean</a>
+      <button class="btn ghost" id="keep-swiping">Keep swiping</button>
+    </div>
+  </section>
+
+  <section id="filters" class="screen" hidden>
+    <header class="bar plain">
+      <h2>Filters</h2>
+      <button class="btn small" id="close-filters">Done</button>
+    </header>
+    <div class="filter">
+      <label for="f-show">Show me</label>
+      <select id="f-show">
+        <option>Sean</option><option>Men</option><option>Everyone</option>
+      </select>
+    </div>
+    <div class="filter">
+      <label for="f-age">Age <span class="val" id="f-age-val">Sean's age</span></label>
+      <input id="f-age" type="range" min="18" max="80" value="40">
+    </div>
+    <div class="filter">
+      <label for="f-dist">Maximum distance <span class="val" id="f-dist-val">Wherever Sean is</span></label>
+      <input id="f-dist" type="range" min="1" max="100" value="50">
+    </div>
+    <p class="filter-note" id="filter-note" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
